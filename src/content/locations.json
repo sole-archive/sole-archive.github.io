@@ -4,7 +4,8 @@
     "Université Leipzig": "Leipzig University",
     "Universität Leipzig": "Leipzig University",
     "University of Leipzig": "Leipzig University",
-    "Paris": "Université Paris"
+    "Paris": "Université Paris",
+    "University Institute of Advanced Studies IUSS Pavia": "IUSS Pavia"
   },
   "venueCoords": {
     "University of the Basque Country": [42.839028, -2.674778],
@@ -28,9 +29,13 @@
     "Lund University": [55.7047, 13.191],
     "University of Potsdam": [52.4, 13.06],
     "University College London": [51.5246, -0.134],
-    "University of York": [53.946, -1.055]
+    "University of York": [53.946, -1.055],
+    "IUSS Pavia": [45.1847, 9.1582]
   },
   "affiliationNormalization": {
+    "SOS Dislessia": "",
+    "Independent researcher": "",
+    "University of Florence": "Università degli Studi di Firenze",
     "Ben Gurion University": "Ben-Gurion University of the Negev",
     "Ca' Foscari University of Venice": "Ca' Foscari University of Venice",
     "Department of Linguistics, University of Toronto, Toronto, Canada": "University of Toronto",
@@ -129,6 +134,7 @@
     "Université de Namur, Namur Institute of Language, Text and Transmediality": "Université de Namur",
     "Utrecht University": "Utrecht University",
     "IUSS Pavia": "IUSS Pavia",
+    "University Institute of Advanced Studies IUSS Pavia": "IUSS Pavia",
     "Scuola Universitaria Superiore IUSS Pavia": "IUSS Pavia",
     "Department of Linguistics, University of Cambridge": "University of Cambridge",
     "LUCL, Leiden University": "Leiden University Centre for Linguistics",
@@ -301,10 +307,17 @@
     "University of Cyprus": [35.1439, 33.4139],
     "University of Glasgow": [55.8721, -4.2882],
     "University of Maryland": [38.9869, -76.9426],
-    "University of Sheffield": [53.373, -1.506]
+    "University of Sheffield": [53.373, -1.506],
+    "University of the Republic of San Marino": [43.9366, 12.4467],
+    "IRCCS Institute of Neurological Sciences of Bologna": [44.4716, 11.3846],
+    "University of Bologna": [44.4983, 11.3545],
+    "University of Florida": [29.6412, -82.3562],
+    "University of Modena and Reggio Emilia": [44.6458, 10.9256],
+    "University of Verona": [45.4373, 11.0028]
   },
   "pending": {
-    "venues": {},
+    "venues": {
+    },
     "affiliations": {}
   }
 }

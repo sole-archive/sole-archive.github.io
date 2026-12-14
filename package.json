@@ -17,6 +17,7 @@
     "@fontsource-variable/inter": "^5.2.8",
     "@fontsource/crimson-text": "^5.2.7",
     "@fontsource/inter": "^5.2.8",
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/forms": "^0.5.7",
     "astro": "^4.0.0",

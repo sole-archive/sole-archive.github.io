@@ -389,10 +389,10 @@ function buildCard(volume) {
                         style: {
                           display: 'flex',
                           flexWrap: 'wrap',
-                          fontSize: 30,
+                          fontSize: volume.slug === 'console-34' ? 22 : 30,
                           color: TEXT_MUTED,
                           fontFamily: 'Inter',
-                          lineHeight: 1.7,
+                          lineHeight: volume.slug === 'console-34' ? 1.5 : 1.7,
                           textAlign: 'justify',
                         },
                         children: contributorsStr,
