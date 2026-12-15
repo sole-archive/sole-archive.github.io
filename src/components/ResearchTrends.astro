@@ -1,0 +1,164 @@
+---
+// Topic timeline, language explorer and map of ConSOLE for /analytics.
+// Data: src/content/ai_tags.json + paper_map.json (see README, "Yearly update").
+import { trendPapers, trendVocabulary, mapRegions } from '../lib/trends';
+
+const data = JSON.stringify({ papers: trendPapers, vocab: trendVocabulary, regions: mapRegions }).replace(/</g, '\\u003c');
+const familyOf = trendVocabulary.families as Record<string, string>;
+const languages = [...new Set(trendPapers.flatMap((p) => p.languages))];
+const families = [...new Set(languages.map((l) => familyOf[l]))].sort();
+---
+
+<div id="research-trends" class="rt">
+  <script is:inline type="application/json" id="rt-data" set:html={data}></script>
+
+  <section class="rt-card" aria-labelledby="rt-trends-title">
+    <h2 id="rt-trends-title">How research topics changed</h2>
+    <p class="rt-sub">Share of papers in each five-volume window. Select a chart to list its papers.</p>
+    <div class="rt-row" role="group" aria-label="Group papers by" id="rt-facets">
+      <button type="button" data-facet="fields" aria-pressed="true">Field</button>
+      <button type="button" data-facet="topics" aria-pressed="false">Topic</button>
+      <button type="button" data-facet="methods" aria-pressed="false">Method</button>
+      <button type="button" data-facet="frameworks" aria-pressed="false">Framework</button>
+    </div>
+    <p id="rt-shifts" class="rt-shifts"></p>
+    <div id="rt-multiples" class="rt-multiples"></div>
+    <p id="rt-trends-note" class="rt-note"></p>
+  </section>
+
+  <section class="rt-card" aria-labelledby="rt-lang-title">
+    <h2 id="rt-lang-title">Languages studied</h2>
+    <p class="rt-sub">{languages.length} languages and language groups, by volume. Bigger dots mean more papers. Select a row to list its papers.</p>
+    <div class="rt-row">
+      <label>Family
+        <select id="rt-family">
+          <option value="">All families</option>
+          {families.map((f) => <option value={f}>{f}</option>)}
+        </select>
+      </label>
+      <label>Sort by
+        <select id="rt-sort">
+          <option value="count">Most papers</option>
+          <option value="recent">Most recent first appearance</option>
+          <option value="name">Name</option>
+        </select>
+      </label>
+    </div>
+    <div id="rt-languages"></div>
+    <button type="button" id="rt-lang-more" class="rt-more"></button>
+  </section>
+
+  <section class="rt-card" aria-labelledby="rt-map-title">
+    <h2 id="rt-map-title">Map of ConSOLE</h2>
+    <p class="rt-sub">Each dot is a paper. Papers with similar content sit close together; the axes have no meaning of their own.</p>
+    <div class="rt-row">
+      <label class="rt-grow">Highlight
+        <input type="search" id="rt-search" placeholder="Title, author, topic or language" autocomplete="off" />
+      </label>
+      <label class="rt-grow"><span>Volume: <output id="rt-year-label" for="rt-year">All years</output></span>
+        <input type="range" id="rt-year" min="0" value="0" step="1" />
+      </label>
+      <button type="button" id="rt-play">Play</button>
+    </div>
+    <div class="rt-legend" id="rt-legend" role="group" aria-label="Show or hide groups"></div>
+    <div id="rt-map"></div>
+    <div class="rt-row rt-foot">
+      <div id="rt-selected" aria-live="polite"></div>
+      <button type="button" id="rt-map-list"></button>
+    </div>
+  </section>
+
+  <p class="rt-note">
+    Tags were assigned by an AI model (Claude) from each paper’s title, keywords and the opening of its abstract, and may contain mistakes.
+    Spotted one? <a href="mailto:sole.leiden@gmail.com">Let us know</a>.
+  </p>
+
+  <div id="rt-tip" class="rt-tip" role="presentation" hidden></div>
+  <dialog id="rt-dialog" aria-labelledby="rt-dialog-title">
+    <div class="rt-dialog-head">
+      <h3 id="rt-dialog-title"></h3>
+      <button type="button" id="rt-dialog-close">Close</button>
+    </div>
+    <ul id="rt-dialog-list"></ul>
+  </dialog>
+</div>
+
+<script>
+  import '../scripts/research-trends.js';
+</script>
+
+<style is:global>
+  .rt {
+    --rt-ink: #1f2937; --rt-muted: #5b6472; --rt-grid: #e5e7eb; --rt-surface: #ffffff;
+    --rt-blue: #2563eb; --rt-orange: #ea580c; --rt-aqua: #00a888; --rt-gray: #9ca3af;
+    color: var(--rt-ink);
+  }
+  .rt-card {
+    background: var(--rt-surface); border: 1px solid var(--rt-grid); border-radius: .75rem; padding: 2rem; margin: 20px 0;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06);
+  }
+  .rt h2 { font-family: 'Crimson Text', serif; font-size: 1.5rem; line-height: 2rem; font-weight: 600; color: #1e3a8a; }
+  .rt-sub { color: var(--rt-muted); font-size: .9375rem; margin: .25rem 0 1.25rem; max-width: 46rem; }
+  .rt-note { color: var(--rt-muted); font-size: .8125rem; margin: 1rem 0 20px; }
+  .rt-card .rt-note { margin-bottom: 0; }
+  .rt-note a { color: #1d4ed8; text-decoration: underline; }
+  .rt-row { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: flex-end; margin-bottom: 1rem; }
+  .rt-row label { display: flex; flex-direction: column; gap: .25rem; font-size: .8125rem; color: var(--rt-muted); }
+  .rt-row output { color: var(--rt-ink); font-weight: 600; }
+  .rt-row .rt-grow { flex: 1 1 14rem; }
+  .rt select, .rt input[type=search] {
+    font: inherit; font-size: .875rem; color: var(--rt-ink); background-color: #fff; border: 1px solid #cbd5e1;
+    border-radius: .5rem; padding: 0 .75rem; height: 2.5rem; max-width: 100%;
+  }
+  .rt input[type=range] { width: 100%; height: 2.5rem; accent-color: var(--rt-blue); }
+  .rt button {
+    font-size: .875rem; font-weight: 500; border: 1px solid #cbd5e1; border-radius: .5rem; padding: 0 .875rem;
+    min-height: 2.5rem; background: #fff; color: var(--rt-ink); cursor: pointer;
+  }
+  .rt button:hover { background: #f1f5f9; }
+  .rt button:disabled { cursor: default; color: var(--rt-muted); }
+  .rt button[aria-pressed=true] { background: #1e3a8a; border-color: #1e3a8a; color: #fff; }
+  .rt :is(button, select, input, a, [tabindex]):focus-visible { outline: 2px solid var(--rt-blue); outline-offset: 2px; }
+  .rt-shifts { font-size: .9375rem; margin-bottom: 1.25rem; max-width: 60rem; }
+  .rt-multiples { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+  .rt .rt-multiple { display: block; width: 100%; min-width: 0; text-align: left; padding: .75rem; font-weight: 400; border-color: var(--rt-grid); }
+  .rt .rt-multiple:hover { background: #f8fafc; }
+  .rt-multiple strong { display: block; font-size: .875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rt-multiple > span { font-size: .75rem; color: var(--rt-muted); }
+  .rt svg { display: block; max-width: 100%; }
+  .rt-multiple svg { width: 100%; }
+  .rt svg text { font-family: Inter, sans-serif; font-size: 11px; fill: var(--rt-muted); }
+  .rt svg .rt-name { font-size: 13px; fill: var(--rt-ink); }
+  .rt-langrow { cursor: pointer; }
+  .rt-langrow > rect { fill: transparent; }
+  .rt-langrow:hover > rect { fill: #f1f5f9; }
+  .rt .rt-more { margin-top: .75rem; }
+  .rt-legend { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+  .rt .rt-legend button { display: inline-flex; align-items: center; gap: .5rem; font-weight: 400; text-align: left; background: #fff; color: var(--rt-ink); border-color: #cbd5e1; }
+  .rt .rt-legend button[aria-pressed=false] { color: var(--rt-muted); text-decoration: line-through; }
+  .rt .rt-legend button[aria-pressed=false] i { opacity: .25; }
+  .rt-legend i { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+  #rt-map svg { background: #f8fafc; border: 1px solid var(--rt-grid); border-radius: .5rem; cursor: pointer; }
+  #rt-map svg .rt-region {
+    font-size: 12px; font-weight: 600; fill: var(--rt-ink); text-anchor: middle;
+    paint-order: stroke; stroke: #f8fafc; stroke-width: 4px; pointer-events: none;
+  }
+  .rt-row.rt-foot { justify-content: space-between; align-items: center; margin: .75rem 0 0; min-height: 3.5rem; }
+  #rt-selected { flex: 1 1 18rem; font-size: .875rem; color: var(--rt-muted); }
+  #rt-selected a, #rt-dialog a { color: #1d4ed8; font-weight: 500; }
+  #rt-selected a:hover, #rt-dialog a:hover { text-decoration: underline; }
+  .rt-tip {
+    position: fixed; z-index: 60; pointer-events: none; max-width: 18rem; background: #fff; color: var(--rt-ink);
+    border: 1px solid #cbd5e1; border-radius: .5rem; padding: .5rem .75rem; font-size: .8125rem; box-shadow: 0 4px 12px rgba(0,0,0,.12);
+  }
+  .rt-tip b { display: block; font-weight: 600; }
+  .rt-tip span { display: block; color: var(--rt-muted); }
+  #rt-dialog { width: min(42rem, calc(100vw - 2rem)); max-height: 80vh; margin: auto; padding: 0; border: 1px solid var(--rt-grid); border-radius: .75rem; }
+  #rt-dialog::backdrop { background: rgba(15,23,42,.4); }
+  .rt-dialog-head { position: sticky; top: 0; background: #fff; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--rt-grid); }
+  .rt-dialog-head h3 { font-weight: 600; }
+  #rt-dialog-list { padding: .5rem 1.5rem 1.5rem; }
+  #rt-dialog-list li { padding: .625rem 0; border-bottom: 1px solid #f1f5f9; font-size: .875rem; }
+  #rt-dialog-list span { display: block; color: var(--rt-muted); }
+  @media (max-width: 640px) { .rt-card { padding: 1.25rem; } }
+</style>

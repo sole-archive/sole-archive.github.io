@@ -247,7 +247,7 @@
     ]
   },
   {
-    "slug": "Boef-pronoundoubling-2013",
+    "slug": "panayidou-arabic-2013",
     "title": "Cypriot Maronite Arabic: a problem for the universal adjective order?",
     "authors": [
       "Fryni Panayidou"
@@ -819,7 +819,7 @@
       "Maximilian Wiesner"
     ],
     "related_slugs": [
-      "Boef-pronoundoubling-2013",
+      "panayidou-arabic-2013",
       "li-functional-ge-2023",
       "saeed-arabic-2023",
       "mauffray-heritagel2-2021",
@@ -1013,8 +1013,8 @@
       "khalid-casetheory-2022",
       "gerasimova-eventnominalization-2019",
       "murphy-double-passivization-2015",
-      "Sugimura-Incorporation-2009",
-      "Schaden-AspectualRelations-2008"
+      "laszakovits-turkish-2017",
+      "Sugimura-Incorporation-2009"
     ]
   },
   {
@@ -1163,7 +1163,7 @@
       "Kremers-ConSOLE11-2002",
       "khalid-casetheory-2022",
       "lindert-predication-2016",
-      "Boef-pronoundoubling-2013",
+      "panayidou-arabic-2013",
       "jin-classifiers-2023",
       "mattiuzzi-inflection-2023"
     ]
@@ -2646,7 +2646,7 @@
     ]
   },
   {
-    "slug": "holtz-tddeletion-2021",
+    "slug": "clausen-tag-2021",
     "title": "You shall know a tag by the context it occurs in: An analysis of German tag questions and their responses in spontaneous conversations",
     "authors": [
       "Yulia Clausen"
@@ -2930,7 +2930,7 @@
       "fujii-verbless-2023",
       "Galani-ConSOLE11-2002",
       "Wierzba-contrastivetopics-2013",
-      "holtz-tddeletion-2021",
+      "clausen-tag-2021",
       "Klepp-ConSOLE9-2000"
     ]
   },
@@ -3110,8 +3110,8 @@
       "Huitink-ConSOLE13-2004",
       "Maier-ConSOLE13-2004",
       "woods-please-2015",
-      "anderson-hedging-2013",
       "kasenov-modality-2023",
+      "anderson-hedging-2013",
       "fagiologiunta-berlinwall-2021"
     ]
   },
@@ -3582,9 +3582,9 @@
       "Zweig-ConSOLE14-2005",
       "Fast-ConSOLE13-2004",
       "Smith-collectivenouns-2013",
+      "laszakovits-turkish-2017",
       "barnickel-syntactically-2014",
-      "TănaseDogaru-Pseudopartitives-2008",
-      "laszakovits-turkish-2017"
+      "TănaseDogaru-Pseudopartitives-2008"
     ]
   },
   {
@@ -3657,8 +3657,8 @@
       "wilson-resultative-2017",
       "Weiser-Events-2008",
       "spalek-calculating-scales-context-2013",
-      "lu-mandarinlightverbs-2016",
-      "Takehisa-ConSOLE9-2000"
+      "Takehisa-ConSOLE9-2000",
+      "lu-mandarinlightverbs-2016"
     ]
   },
   {
@@ -4339,7 +4339,7 @@
     "related_slugs": [
       "murselltan-tagalog-2019",
       "salimifar-presupposition-2023",
-      "Boef-pronoundoubling-2013",
+      "panayidou-arabic-2013",
       "dyslexia-gorettietal-2026",
       "basque-macazaga-2025",
       "Chernova-echoquestions-2013"
@@ -6493,7 +6493,7 @@
       "biswasmukherjee-lexicaldecisiontask-2024",
       "alicante-roigmarin-2016",
       "anorexia-figuraetal-2026",
-      "joveneau-eastbelgian-2023"
+      "Baturay-loanwords-2013"
     ]
   },
   {
@@ -6998,7 +6998,7 @@
       "meijer-modalparticles-2016",
       "factiveislands-zofelt-2026",
       "wambura-kuria-2016",
-      "holtz-tddeletion-2021",
+      "clausen-tag-2021",
       "ito-discourseparticles-2018",
       "ruhrmannetal-nja-2021"
     ]
@@ -7185,7 +7185,7 @@
       "lindert-predication-2016",
       "wiesner-samoan-2023",
       "fagiologiunta-berlinwall-2021",
-      "Boef-pronoundoubling-2013",
+      "panayidou-arabic-2013",
       "Sonnenhauser-ConSOLE12-2003",
       "bhadra-evidentials-2016"
     ]
@@ -8380,7 +8380,7 @@
     ],
     "related_slugs": [
       "npilicensing-kovac-2026",
-      "holtz-tddeletion-2021",
+      "clausen-tag-2021",
       "shikunova-smallclause-2023",
       "blazheska-though-2021",
       "Wierzba-contrastivetopics-2013",
@@ -8954,7 +8954,7 @@
       "saeed-arabic-2023",
       "khalid-casetheory-2022",
       "gjersoe-kikuyu-phrases-2015",
-      "Boef-pronoundoubling-2013",
+      "panayidou-arabic-2013",
       "fakeresumptives-keller-2026",
       "jin-classifiers-2023"
     ]
@@ -11628,37 +11628,6 @@
     ]
   },
   {
-    "slug": "paper_331",
-    "title": "",
-    "authors": [
-      ""
-    ],
-    "affiliation": [
-      ""
-    ],
-    "console_venue": "University of York",
-    "year": 2016,
-    "pages": "",
-    "edition": "ConSOLE 24",
-    "keywords": [],
-    "abstract": "",
-    "pdf_url": "https://www.universiteitleiden.nl/binaries/content/assets/geesteswetenschappen/lucl/sole/console-xxiv.pdf",
-    "corresponding_email": "",
-    "editors": [
-      "Kate Bellamy",
-      "Elena Karvovskaya",
-      "George Saad"
-    ],
-    "related_slugs": [
-      "Baturay-loanwords-2013",
-      "exclamatives-khakhalina-2026",
-      "leftbranch-sanei-2026",
-      "npilicensing-kovac-2026",
-      "factiveislands-zofelt-2026",
-      "unaccusativity-girolami-2026"
-    ]
-  },
-  {
     "slug": "kollamagi-creole-2016",
     "title": "Language ideologies in the writing of nonstandard varieties: the case of written British Creole",
     "authors": [
@@ -12113,7 +12082,7 @@
       "mordashova-hillmari-2017",
       "melara-deixis-2015",
       "zhao-presentperfect-2019",
-      "Boef-pronoundoubling-2013"
+      "panayidou-arabic-2013"
     ]
   },
   {
@@ -12365,7 +12334,7 @@
   },
   {
     "slug": "laszakovits-turkish-2017",
-    "title": "",
+    "title": "A configurational account of Turkish differential subject marking",
     "authors": [
       "Sabine Laszakovits"
     ],
@@ -12392,10 +12361,10 @@
     "related_slugs": [
       "gerasimova-nominalizations-2017",
       "kushnir-plainscree-2016",
-      "cichosz-experiencer-2014",
       "adenuga-oge-2019",
+      "cichosz-experiencer-2014",
       "khalid-casetheory-2022",
-      "Visser-ConSOLE12-2003"
+      "moritake-dps-2023"
     ]
   },
   {
@@ -12642,7 +12611,7 @@
       "philippova-p-omission-2014",
       "pavlou-pasttense-2017",
       "morgunova-complementizer-2021",
-      "Boef-pronoundoubling-2013",
+      "panayidou-arabic-2013",
       "jamieson-acceptability-2018"
     ]
   },
@@ -13205,7 +13174,7 @@
       "Cora Pots"
     ],
     "related_slugs": [
-      "holtz-tddeletion-2021",
+      "clausen-tag-2021",
       "morgunova-complementizer-2021",
       "theodorou-kyriakou-chrysostomou-2018",
       "mauffray-heritagel2-2021",

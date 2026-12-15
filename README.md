@@ -122,7 +122,11 @@ sole-archive/
 4. **Geocode new places:** `python scripts/geocode_locations.py`. It looks each missing name up on OpenStreetMap and writes suggestions to `"pending"` in `locations.json`. Pending entries are not shown on the map yet.
 5. **Review `"pending"`.** Check each `osm_match`; OpenStreetMap sometimes picks the wrong place (e.g. *Via Alicante* in San Diego, a satellite campus abroad). Fix wrong `coords` by hand as `[lat, lon]`, e.g. from Google Maps.
 6. **Accept:** `python scripts/geocode_locations.py --accept` moves the reviewed entries onto the map. Re-run `npm run prebuild` and confirm it prints `All venues and affiliations have coordinates.`
-7. Commit and push.
+7. **Tag the new papers** for the topic, language and map charts on `/analytics`. The `[tags]` lines from prebuild list papers without tags; they stay out of those charts until tagged. No AI runs during the build.
+   - `python scripts/paper_tags.py --prompt` prints a ready-made prompt. Give it to an AI assistant and save its JSON answer as `answer.json`.
+   - `python scripts/paper_tags.py --import answer.json` validates the answer and adds it to `src/content/ai_tags.json`. New languages must first be added, with their family, to `src/content/tag_vocabulary.json`.
+   - Check the diff, fix anything wrong by hand, delete `answer.json`, and re-run `npm run prebuild` to refresh the map layout.
+8. Commit and push.
 
 `python scripts/geocode_locations.py --list` lists missing names without changing anything. To make the build fail when something is missing, set `SOLE_STRICT_LOCATIONS=1` or run `python scripts/affiliation_checker.py --strict`.
 

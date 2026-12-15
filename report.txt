@@ -1,5 +1,5 @@
 SOLE Archive coordinate coverage report
-Run at: 2026-12-14 14:18:05 CET
+Run at: 2026-12-15 13:55:52 CET
 
 papers.json:    src\content\papers.json
 locations.json: src\content\locations.json
